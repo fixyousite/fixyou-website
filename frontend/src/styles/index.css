@@ -1,0 +1,196 @@
+/* ============================================================================
+   FixYou — Global Stylesheet (Design System tokens)
+   Fonte da verdade: /DESIGN.md (v1.0). Tudo aqui é tradução 1:1 do DS.
+   NÃO inventar valores. NÃO duplicar tokens no tailwind.config.js.
+   Tailwind CSS v4 — config CSS-first (@theme). Light mode apenas.
+   ============================================================================ */
+
+/* 1) Fontes do Google Fonts (DESIGN.md > typography)
+   - Playfair Display (serif): 400/600/700 + itálico 400 (blockquote)
+   - DM Sans (sans): 400/500/600/700
+   - JetBrains Mono (mono): 400 (inline-code) */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+/* 2) Tailwind v4 (CSS-first). NÃO usar @tailwind base/components/utilities (v3). */
+@import "tailwindcss";
+
+/* 3) Design tokens — todos derivados de DESIGN.md */
+@theme {
+  /* ---------------------------------------------------------------- COLORS */
+  /* Marca — petróleo profundo (institucional) */
+  --color-primary: #024959;
+  --color-primary-mid: #026873;
+  --color-primary-bright: #0388a6;
+  /* Ouro — única voltagem de ação (3 degraus de interação) */
+  --color-accent: #d8a020;
+  --color-accent-hover: #e0c042;
+  --color-accent-active: #b8881a;
+  --color-accent-disabled: #e8dcb0;
+  /* Superfície */
+  --color-canvas: #fcfcfc;
+  --color-surface-card: #ffffff;
+  --color-surface-muted: #f5f5f5;
+  --color-surface-teal: #024959;
+  --color-surface-teal-soft: #026873;
+  /* Texto */
+  --color-ink: #040404;
+  --color-body: #424242;
+  --color-muted: #757575;
+  --color-on-dark: #fcfcfc;
+  /* Hairlines */
+  --color-hairline: #e0e0e0;
+  --color-hairline-soft: #eeeeee;
+  --color-hairline-gold: #d8a020;
+  /* Semântica (status do dashboard + erro de formulário) */
+  --color-success: #4caf50;
+  --color-success-soft: #e8f5e9;
+  --color-warning: #f9a825;
+  --color-warning-soft: #fff8e1;
+  --color-destructive: #f44336;
+  --color-destructive-soft: #ffebee;
+  /* On-Surface */
+  --color-on-primary: #fcfcfc;
+  --color-on-accent: #040404;
+
+  /* ----------------------------------------------------------------- FONTS */
+  /* DM Sans carrega corpo/nav/botões; Playfair (serif) carrega TODO título. */
+  --font-sans: "DM Sans", -apple-system, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+
+  /* ------------------------------------------------------------ TYPOGRAPHY */
+  /* family de cada estilo NÃO é companion de --text-* no v4:
+     títulos => aplicar `font-serif`; mono => `font-mono`; resto herda font-sans.
+     Companions suportados: --line-height, --letter-spacing, --font-weight. */
+
+  /* Títulos (Playfair) */
+  --text-h1: 60px;
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.5px;
+  --text-h1--font-weight: 700;
+
+  --text-h2: 48px;
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.4px;
+  --text-h2--font-weight: 700;
+
+  --text-h3: 32px;
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.2px;
+  --text-h3--font-weight: 600;
+
+  --text-h4: 24px;
+  --text-h4--line-height: 1.25;
+  --text-h4--letter-spacing: 0px;
+  --text-h4--font-weight: 600;
+
+  /* Corpo / leitura (DM Sans) */
+  --text-lead: 20px;
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: 0px;
+  --text-lead--font-weight: 400;
+
+  --text-large: 18px;
+  --text-large--line-height: 1.5;
+  --text-large--letter-spacing: 0px;
+  --text-large--font-weight: 500;
+
+  --text-p: 16px;
+  --text-p--line-height: 1.6;
+  --text-p--letter-spacing: 0px;
+  --text-p--font-weight: 400;
+
+  --text-body-medium: 16px;
+  --text-body-medium--line-height: 1.5;
+  --text-body-medium--letter-spacing: 0px;
+  --text-body-medium--font-weight: 500;
+
+  /* Blockquote (Playfair itálico — aplicar `font-serif italic`) */
+  --text-blockquote: 20px;
+  --text-blockquote--line-height: 1.5;
+  --text-blockquote--letter-spacing: 0px;
+  --text-blockquote--font-weight: 400;
+
+  --text-small: 14px;
+  --text-small--line-height: 1.45;
+  --text-small--letter-spacing: 0px;
+  --text-small--font-weight: 400;
+
+  /* DESIGN.md `muted` (texto, 14/400/1.45) — idêntico a `small`.
+     Renomeado p/ `caption` porque `text-muted` já é a cor (--color-muted). */
+  --text-caption: 14px;
+  --text-caption--line-height: 1.45;
+  --text-caption--letter-spacing: 0px;
+  --text-caption--font-weight: 400;
+
+  /* Assinatura da marca (uppercase aplicado via utilitário `uppercase`) */
+  --text-eyebrow: 12px;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 1.4px;
+  --text-eyebrow--font-weight: 600;
+
+  --text-pilar-tag: 11px;
+  --text-pilar-tag--line-height: 1.2;
+  --text-pilar-tag--letter-spacing: 0.9px;
+  --text-pilar-tag--font-weight: 700;
+
+  /* Interface (DM Sans) */
+  --text-nav-link: 15px;
+  --text-nav-link--line-height: 1.25;
+  --text-nav-link--letter-spacing: 0px;
+  --text-nav-link--font-weight: 500;
+
+  --text-button-md: 16px;
+  --text-button-md--line-height: 1.25;
+  --text-button-md--letter-spacing: 0px;
+  --text-button-md--font-weight: 600;
+
+  --text-button-sm: 14px;
+  --text-button-sm--line-height: 1.25;
+  --text-button-sm--letter-spacing: 0px;
+  --text-button-sm--font-weight: 600;
+
+  /* Código inline (JetBrains Mono — aplicar `font-mono`) */
+  --text-inline-code: 14px;
+  --text-inline-code--line-height: 1.5;
+  --text-inline-code--letter-spacing: 0px;
+  --text-inline-code--font-weight: 400;
+
+  /* ---------------------------------------------------------------- RADIUS */
+  --radius-none: 0px;
+  --radius-sm: 8px;   /* botões, inputs */
+  --radius-md: 12px;
+  --radius-lg: 16px;  /* maioria dos cards */
+  --radius-xl: 24px;
+  --radius-full: 9999px; /* pílulas e dots */
+
+  /* ----------------------------------------- SPACING (nomeado, base 8) ----
+     Mantém a escala numérica padrão do Tailwind (--spacing base) e ADICIONA
+     os passos nomeados do DS. */
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-base: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  --spacing-section: 64px;     /* respiro vertical padrão entre blocos */
+  --spacing-section-lg: 112px; /* pausa maior (espelha a margem do grid web) */
+
+  /* ----------------------------------------------- ELEVATION / SHADOWS ----
+     Elevação discreta — hierarquia vem da alternância teal/branco. */
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px rgba(4, 4, 4, 0.06);   /* value-card */
+  --shadow-md: 0 4px 16px rgba(4, 4, 4, 0.08);  /* module-card, feature-card:hover */
+  --shadow-lg: 0 12px 32px rgba(4, 4, 4, 0.12); /* floating-badge, mockups */
+  /* Anel de foco da marca: ouro a ~25% (input-focus do DS) */
+  --shadow-focus-ring: 0 0 0 3px rgba(216, 160, 32, 0.25);
+}
+
+/* 4) Base — canvas, foreground e fonte base */
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+}

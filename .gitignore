@@ -1,0 +1,51 @@
+# ============================================================================
+# FixYou — .gitignore ÚNICO do projeto (raiz).
+# Padrões sem barra inicial já pegam ocorrências aninhadas (ex.: frontend/,
+# studio/). NÃO criar .gitignore dentro de frontend/ ou studio/.
+#
+# NOTA: a pasta de agentes (.agents/ / .agent/) NÃO entra aqui — ela é excluída
+# LOCALMENTE via .git/info/exclude para não quebrar a indexação de workflows.
+# ============================================================================
+
+# Dependências
+node_modules/
+
+# Builds / output
+dist/
+dist-ssr/
+build/
+*.local
+
+# Variáveis de ambiente / segredos
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Caches de ferramentas
+.cache/
+.vite/
+.eslintcache
+.npm/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores / IDEs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
