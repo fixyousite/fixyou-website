@@ -209,17 +209,19 @@ grid:
 
 components:
   button-primary:
-    backgroundColor: "{colors.accent}"
+    backgroundImage: "linear-gradient(to right, {colors.accent}, #ecd073)"
     textColor: "{colors.on-accent}"
     typography: "{typography.button-md}"
     rounded: "{rounded.sm}"
     padding: 14px 24px
     height: 48px
-    icon: trailing-arrow
+    icon: trailing-arrow (seta reta)
   button-primary-hover:
     backgroundColor: "{colors.accent-hover}"
     textColor: "{colors.on-accent}"
     rounded: "{rounded.sm}"
+    boxShadow: "glow com base em {colors.accent}"
+    iconRotation: "-45 graus (ArrowUpRight)"
   button-primary-active:
     backgroundColor: "{colors.accent-active}"
     textColor: "{colors.on-accent}"
@@ -229,19 +231,17 @@ components:
     textColor: "{colors.muted}"
     rounded: "{rounded.sm}"
   button-secondary:
-    backgroundColor: transparent
+    backgroundColor: "rgba(216, 160, 32, 0.15) (ou {colors.accent} com 15% de opacidade)"
     textColor: "{colors.accent}"
-    borderColor: "{colors.accent}"
-    borderWidth: 1.5px
     typography: "{typography.button-md}"
     rounded: "{rounded.sm}"
     padding: 12px 22px
     height: 48px
   button-secondary-hover:
-    backgroundColor: "{colors.accent}"
+    backgroundColor: "{colors.accent-hover}"
     textColor: "{colors.on-accent}"
-    borderColor: "{colors.accent}"
     rounded: "{rounded.sm}"
+    boxShadow: "glow com base em {colors.accent} (mesmo do primário)"
   button-submit-full:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.on-accent}"
@@ -255,6 +255,9 @@ components:
     typography: "{typography.eyebrow}"
     prefix: "✦"
     prefixColor: "{colors.accent}"
+  eyebrow-label-hover:
+    textColor: "{colors.primary}"
+    prefixColor: "{colors.primary}"
   pilar-tag:
     backgroundColor: transparent
     textColor: "{colors.muted}"
@@ -269,18 +272,58 @@ components:
     typography: "{typography.pilar-tag}"
     rounded: "{rounded.full}"
     padding: 6px 14px
+  hat-v2:
+    backgroundColor: transparent
+    borderColor: "{colors.accent}"
+    borderWidth: 1px
+    textColor: "{colors.accent}"
+    typography: "{typography.pilar-tag} (com tracking largo de 3.6px)"
+    rounded: "{rounded.full}"
+  hat-v2-hover:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    borderColor: "{colors.accent}"
+    rounded: "{rounded.full}"
   nav-bar:
     backgroundColor: "{colors.surface-teal}"
     textColor: "{colors.on-dark}"
     height: 72px
     padding: 0px 48px
   nav-link:
-    textColor: "{colors.on-dark}"
+    textColor: "{colors.on-dark} ou {colors.ink} (conforme o fundo)"
     typography: "{typography.nav-link}"
+    borderBottom: "2px transparente"
+  nav-link-hover:
+    textColor: "mantém a cor base"
+    borderBottom: "2px sólida {colors.accent}"
   nav-link-active:
     textColor: "{colors.accent}"
-    typography: "{typography.nav-link}"
-    underline: "{colors.accent}"
+    borderBottom: "2px sólida {colors.accent}"
+  dropdown-menu:
+    backgroundColor: "{colors.surface-card}"
+    boxShadow: "{elevation.md}"
+    borderColor: "{colors.hairline}"
+    borderWidth: 1px
+    rounded: "{rounded.md}"
+    itemTextColor: "{colors.body}"
+    itemHoverBackgroundColor: "{colors.surface-muted}"
+    itemHoverTextColor: "{colors.accent}"
+  section-tab:
+    backgroundColor: "rgba(24, 71, 85, 0.5) (azul petróleo com 50% de opacidade)"
+    backdropBlur: "6px"
+    textColor: "{colors.on-dark}"
+    rounded: "{rounded.md}"
+  section-tab-active:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-dark}"
+    rounded: "{rounded.md}"
+  carousel-dots:
+    shape: "círculos (rounded-full)"
+    size: "12px"
+    gap: "12px"
+    inactiveColor: "{colors.muted}"
+    activeColor: "{colors.accent}"
+    activeShadow: "shadow-[0px_0px_12px_rgba(234,195,51,0.5)] (brilho projetado dourado)"
   link-text:
     textColor: "{colors.body}"
     typography: "{typography.small}"
@@ -293,15 +336,15 @@ components:
     underline: "{colors.accent}"
   module-card:
     backgroundColor: "{colors.surface-teal}"
-    textColor: "{colors.on-dark}"
+    textColor: "{colors.on-dark} com 90% opacidade"
     titleColor: "{colors.on-dark}"
-    titleTypography: "{typography.h4}"
-    bodyTypography: "{typography.small}"
-    iconColor: "{colors.accent}"
-    rounded: "{rounded.lg}"
-    padding: 32px
+    titleTypography: "{typography.h4} (Playfair Display)"
+    subtitleColor: "{colors.accent}"
+    subtitleTypography: "DM Sans Bold"
+    rounded: "10px"
+    padding: "32px"
     elevation: "{elevation.md}"
-    variant: [CORE, NORTH, LINK]
+    action: "Botão secundário (<Button variant='secondary' />)"
   value-card:
     backgroundColor: "{colors.surface-card}"
     textColor: "{colors.body}"
@@ -313,18 +356,28 @@ components:
     elevation: "{elevation.sm}"
   feature-card:
     backgroundColor: "{colors.surface-card}"
-    borderLeftColor: "{colors.accent}"
-    borderLeftWidth: 3px
-    titleColor: "{colors.ink}"
-    titleTypography: "{typography.h4}"
-    bodyTypography: "{typography.small}"
-    rounded: "{rounded.sm}"
-    padding: 20px 24px
+    borderLeftColor: "{colors.primary}"
+    borderLeftWidth: 4px
+    titleColor: "{colors.accent}"
+    titleTypography: "{typography.h4} (Playfair Display)"
+    bodyTypography: "{typography.small} (DM Sans)"
+    rounded: "{rounded.sm} (nos cantos direitos)"
+    padding: 16px 24px (pl: 28px)
   feature-card-hover:
     backgroundColor: "{colors.surface-card}"
     borderLeftColor: "{colors.accent}"
+    titleColor: "{colors.primary}"
     elevation: "{elevation.md}"
-    rounded: "{rounded.sm}"
+  glass-card:
+    backgroundColor: "rgba(18, 19, 21, 0.4) (cinza escuro translúcido)"
+    backdropBlur: "8px"
+    borderColor: "rgba(255, 255, 255, 0.05)"
+    borderWidth: 1px
+    rounded: "{rounded.md}"
+    padding: 33px (ou p-8)
+    eyebrowColor: "{colors.accent}"
+    dividerColor: "{colors.accent}"
+    textColor: "{colors.on-dark}"
   floating-badge:
     backgroundColor: "{colors.surface-teal-soft}"
     textColor: "{colors.on-dark}"
@@ -414,6 +467,122 @@ components:
     color: "{colors.hairline-gold}"
     width: 48px
     height: 3px
+  accordion-item:
+    borderWidth: 0.5px
+    borderRadius: "10px"
+    padding: "10px 15px"
+    backgroundColor: transparent
+    # Fechado (Default)
+    borderColor: "{colors.primary}"
+    textColor: "{colors.primary}"
+    # Hover & Aberto (Active)
+    hoverBorderColor: "{colors.accent}"
+    hoverTextColor: "{colors.accent}"
+    activeBorderColor: "{colors.accent}"
+    activeTextColor: "{colors.accent}"
+    # Conteúdo (Body)
+    bodyTextColor: "{colors.body}"
+    bodyTypography: "{typography.body} (sans-serif neutro)"
+    gap: "6px"
+  table-check:
+    shape: "círculo (rounded-full)"
+    size: "24px"
+    iconSize: "12px"
+    variants:
+      success:
+        backgroundColor: "{colors.success-soft}"
+        iconColor: "{colors.success}"
+      info:
+        backgroundColor: "rgba(3, 136, 166, 0.1) (primary-bright translúcido)"
+        iconColor: "{colors.primary-bright}"
+      accent:
+        backgroundColor: "rgba(216, 160, 32, 0.1) (accent translúcido)"
+        iconColor: "{colors.accent}"
+  table-row:
+    layout: "grid grid-cols-[1fr_76px_76px_76px]"
+    borderBottom: "1px sólida {colors.hairline} com 30% opacidade"
+    col1:
+      align: left
+      typography: "{typography.body} (DM Sans)"
+      color: "{colors.ink} com 75% opacidade"
+    col2:
+      width: 76px
+      backgroundColor: "rgba(4, 52, 44, 0.02) (CORE)"
+      borderLeft: "1px sólida {colors.hairline} com 30% opacidade"
+    col3:
+      width: 76px
+      backgroundColor: "rgba(12, 26, 46, 0.02) (NORTH)"
+      borderLeft: "1px sólida {colors.hairline} com 30% opacidade"
+    col4:
+      width: 76px
+      backgroundColor: "rgba(26, 10, 4, 0.02) (LINK)"
+      borderLeft: "1px sólida {colors.hairline} com 30% opacidade"
+  checklist-item:
+    layout: "flex items-center gap-4"
+    normal:
+      circle:
+        size: "20px"
+        border: "1px sólida {colors.accent} com 30% opacidade"
+        backgroundColor: "rgba(202, 166, 24, 0.1) (accent translúcido)"
+        iconColor: "{colors.accent}"
+      textColor: "{colors.body}"
+      typography: "{typography.body} (DM Sans, font-normal)"
+    hover:
+      circle:
+        border: "none (degradê preenche)"
+        backgroundColor: "bg-gradient-to-r de {colors.accent} a #eacc55"
+        iconColor: "{colors.on-accent} (branco/fefefe)"
+      textColor: "{colors.ink}"
+      typography: "{typography.body} (DM Sans, font-semibold)"
+  value-card:
+    layout: "flex flex-col bg-surface-card rounded-[15px] shadow-sm p-6 pb-8 gap-8 items-start hover:shadow-md transition-all duration-300"
+    badge:
+      size: "48px x 48px"
+      backgroundColor: "{colors.primary}"
+      textColor: "{colors.accent}"
+      typography: "font-bold text-xl"
+      rounded: "rounded-lg"
+    title:
+      typography: "DM Sans, 20px, font-semibold"
+      textColor: "{colors.primary}"
+    description:
+      typography: "DM Sans, 14px/16px, leading-relaxed"
+      textColor: "{colors.body}"
+  app-store-badges:
+    layout: "inline-flex items-center justify-center h-10 w-auto rounded-lg bg-[#000000] border border-white/10"
+    variants:
+      apple:
+        icon: "Logo Apple em branco"
+        texts: "Download on the (9px font-sans regular) e App Store (15px font-sans semibold)"
+        dimensions: "120px x 40px"
+      google:
+        icon: "Logo Play Store original"
+        texts: "GET IT ON (8px font-sans regular) e Google Play (15px font-sans semibold)"
+        dimensions: "135px x 40px"
+    interaction:
+      hover: "scale-105 e opacity-90 com transição suave"
+  input-underline:
+    layout: "flex flex-col gap-2 relative w-full"
+    normal:
+      backgroundColor: "transparent"
+      borderBottom: "2px sólida {colors.accent} com 30% opacidade"
+      label:
+        typography: "DM Sans, 12px, font-medium, uppercase, tracking-[1.2px]"
+        textColor: "{colors.accent}"
+      inputText:
+        typography: "DM Sans, 18px, font-normal"
+        textColor: "{colors.on-dark} (branco/fcfcfc com 95% opacidade)"
+      placeholder:
+        textColor: "rgba(255,255,255,0.4)"
+    focus:
+      borderBottom: "2px sólida {colors.accent}"
+    error:
+      borderBottom: "2px sólida {colors.destructive}"
+      labelColor: "{colors.destructive}"
+  contact-form-card:
+    layout: "grid de 2 colunas responsivas, textarea na largura total, botão primário na base"
+    feedback:
+      success: "Substitui o form por um check dourado e mensagem agradecendo o contato"
   status-chip-success:
     backgroundColor: "{colors.success-soft}"
     textColor: "{colors.success}"
@@ -495,6 +664,33 @@ O espaçamento segue a escala `{spacing}` em base 8 (o grid foi desenhado para g
 ## Elevation
 
 A elevação é discreta — a hierarquia vem mais da alternância teal/branco do que de sombra. Três níveis: `{elevation.sm}` para cards de valor sobre branco (ÉGIDE), `{elevation.md}` para cards de módulo e feature-cards em hover, e `{elevation.lg}` reservado para os elementos que "flutuam" sobre imagem de hero — os `floating-badge` (selos) e os mockups de telefone. Cards sobre fundo teal geralmente são planos ou usam só `{elevation.sm}`, porque sombra escura sobre teal escuro não rende.
+
+## Guardrails de Implementação (Tailwind v4)
+
+> **Regra de arquitetura do Design System — NÃO é preferência, é restrição técnica.** Vale para todo componente, seção e página. Lê-la é pré-requisito para construir qualquer interface neste projeto.
+
+Os tokens de **spacing nomeado** do DS (`--spacing-xxs/xs/sm/md/base/lg/xl/xxl/section/section-lg`, definidos no `@theme` de `frontend/src/styles/index.css`) **sombreiam** a escala de container do Tailwind v4. Consequência: utilitários de **largura/altura** que compartilham esses nomes resolvem para o valor pequeno de spacing, **não** para um tamanho de container.
+
+| Utilitário | Resolve para | Valor real (ERRADO p/ largura) |
+|---|---|---|
+| `max-w-xs` · `w-xs` · `h-xs` | `--spacing-xs` | **4px** |
+| `max-w-sm` · `w-sm` · `h-sm` | `--spacing-sm` | **8px** |
+| `max-w-md` · `w-md` · `h-md` | `--spacing-md` | **12px** |
+| `max-w-lg` · `w-lg` · `h-lg` | `--spacing-lg` | **24px** |
+| `max-w-xl` · `w-xl` · `h-xl` | `--spacing-xl` | **32px** |
+
+É **exatamente isto** que espreme parágrafos (o texto quebra uma palavra por linha) e colapsa barras/divisores (a "red line" / componente `divider`): a largura cai para 4–32px em vez do tamanho pretendido.
+
+**O spacing nomeado está CORRETO e é proposital** — o problema existe *só* quando esses nomes são usados como dimensão. Portanto:
+
+- **Padding / margin / gap** → use os tokens do DS à vontade: `p-md`, `px-lg`, `gap-sm`, `py-section`, `m-base`. ✅
+- **Largura / altura** (`max-w`, `w`, `min-w`, `h`, `min-h`, `basis`, `size`) → **NUNCA** use `…-{xs,sm,md,lg,xl}`. Em vez disso:
+  - valor explícito: `max-w-[28rem]`, `w-[3px]`, `h-[2px]`, `max-w-[65ch]`; ✅
+  - escala numérica (não colide): `max-w-96`, `w-72`, `h-12`; ✅
+  - nomes de container que não colidem: `max-w-2xl`, `max-w-3xl`, `max-w-prose`. ✅
+  - ❌ `max-w-md` (= 12px) → ✅ `max-w-[28rem]`
+
+Regra mnemônica: **token nomeado = espaço entre as coisas; largura das coisas = valor explícito / numérico.**
 
 ## Components
 

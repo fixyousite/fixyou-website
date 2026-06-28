@@ -166,7 +166,17 @@
 
   /* ----------------------------------------- SPACING (nomeado, base 8) ----
      Mantém a escala numérica padrão do Tailwind (--spacing base) e ADICIONA
-     os passos nomeados do DS. */
+     os passos nomeados do DS.
+
+     ⚠️ GUARDRAIL DE ARQUITETURA (Tailwind v4) — leia antes de usar largura:
+     Estes nomes (xs/sm/md/lg/xl) SOMBREIAM a escala de container do Tailwind.
+     Logo `max-w-md` = 12px, `max-w-sm` = 8px, `max-w-lg` = 24px (NÃO 28rem…).
+     Isso ESPREME parágrafos e colapsa divisores/"red line".
+       • Para PADDING/MARGIN/GAP: use os tokens normalmente (p-md, gap-lg, py-section). ✅
+       • Para LARGURA/ALTURA: NUNCA use max-w/w/h-{xs,sm,md,lg,xl}. Use valor
+         explícito (max-w-[28rem], w-[3px]) ou nomes que não colidem (max-w-2xl,
+         max-w-prose) ou numérico (max-w-96). ❌ max-w-md  ✅ max-w-[28rem]
+     Detalhes completos em DESIGN.md › "Guardrails de Implementação (Tailwind v4)". */
   --spacing-xxs: 2px;
   --spacing-xs: 4px;
   --spacing-sm: 8px;

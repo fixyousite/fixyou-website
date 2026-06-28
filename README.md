@@ -18,6 +18,7 @@ Site institucional Jamstack do **FixYou**, o software de gestão de pessoas e op
 - **Ouro = única voltagem de ação.** `text-accent`/`bg-accent` só onde há uma decisão a tomar (CTA, check, dot ativo, link em hover). Ouro **nunca decora**.
 - **Regra de elevação:** a hierarquia vem da **alternância teal/branco** e de **hairlines**, não de sombras pesadas. Prefira `border-hairline` a sombra; sombras só nos níveis do DS (`shadow-sm/md/lg`).
 - **Nunca remova o `focus-ring`.** O foco usa o anel dourado da marca: `focus-visible:shadow-focus-ring` (ouro a ~25%). Acessibilidade não é opcional.
+- **⚠️ Largura/altura: NUNCA use `max-w-{xs,sm,md,lg,xl}` (nem `w-`/`h-`).** Os tokens de spacing do DS sombreiam a escala de container do Tailwind v4, então `max-w-md` = **12px** (não 28rem) — isso espreme texto e colapsa divisores ("red line"). Para dimensão use valor explícito (`max-w-[28rem]`, `w-[3px]`), numérico (`max-w-96`) ou nome sem colisão (`max-w-2xl`, `max-w-prose`). Os tokens nomeados seguem corretos para **padding/margin/gap** (`p-md`, `gap-lg`, `py-section`). Detalhes: [`DESIGN.md` › _Guardrails de Implementação (Tailwind v4)_](DESIGN.md#guardrails-de-implementação-tailwind-v4).
 
 ### 3. Reutilização antes de criar (anti-duplicação)
 - **Antes de criar qualquer coisa**, mapeie [`frontend/src/components/ui/`](frontend/src/components/ui/) e o helper [`cn`](frontend/src/utils/cn.js). Se o primitivo já existe, **reutilize**.
