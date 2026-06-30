@@ -1,19 +1,28 @@
-import { Routes, Route } from 'react-router-dom'
-import HomePage from './pages/HomePage.jsx'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { RootLayout } from './components/layout/RootLayout.jsx'
+import { Home } from './pages/Home.jsx'
 import { ComponentLibrary } from './pages/ComponentLibrary.jsx'
 
 /**
- * App — roteamento raiz.
- * - `/`               → HomePage (institucional)
- * - `/design-system`  → ComponentLibrary (sandbox interno da Fase 2)
- * Novas rotas entram aqui à medida que as páginas forem construídas.
+ * App — roteamento raiz (Fase 3).
+ * - `/library` → ComponentLibrary direto (sandbox interno, sem navbar/footer).
+ * - `/`        → RootLayout (Navbar + Footer); rota `index` renderiza a Home.
+ *
+ * O BrowserRouter vive aqui (não no main.jsx) para centralizar o roteamento.
  */
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/design-system" element={<ComponentLibrary />} />
-    </Routes>
+    <BrowserRouter>
+      <Routes>
+        {/* Sandbox interno — sem o chrome do site */}
+        <Route path="/library" element={<ComponentLibrary />} />
+
+        {/* Site institucional — com layout (Navbar + Footer) */}
+        <Route path="/" element={<RootLayout />}>
+          <Route index element={<Home />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 

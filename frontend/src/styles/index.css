@@ -201,6 +201,6 @@
 /* 4) Base — canvas, foreground e fonte base */
 @layer base {
   body {
-    @apply bg-canvas text-ink font-sans antialiased;
+    @apply bg-canvas text-ink font-sans antialiased overflow-x-hidden;
   }
 }

@@ -103,7 +103,7 @@ export function ContactForm({ className, ...props }) {
           Mensagem enviada com sucesso!
         </h3>
         
-        <p className="font-sans text-base text-white/80 max-w-md mb-8 leading-relaxed">
+        <p className="font-sans text-base text-white/80 max-w-[28rem] mb-8 leading-relaxed">
           Obrigado pelo seu contato. Nossa equipe de governança e soluções retornará seu e-mail em breve.
         </p>
 
