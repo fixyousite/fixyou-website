@@ -43,6 +43,7 @@ const itemVariants = {
 export function Footer() {
   return (
     <footer
+      id="contato"
       style={{
         background: 'radial-gradient(57.93% 57.93% at 50% -9.8%, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0.00) 100%), var(--color-surface-teal, #184755)'
       }}

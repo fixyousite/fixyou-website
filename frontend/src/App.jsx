@@ -1,6 +1,11 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { RootLayout } from './components/layout/RootLayout.jsx'
 import { Home } from './pages/Home.jsx'
+import { AboutFixYou } from './pages/AboutFixYou.jsx'
+import { AboutUs } from './pages/AboutUs.jsx'
+import { Modules } from './pages/Modules.jsx'
+import Blog from './pages/Blog.jsx'
+import BlogPost from './pages/BlogPost.jsx'
 import { ComponentLibrary } from './pages/ComponentLibrary.jsx'
 
 /**
@@ -20,6 +25,11 @@ function App() {
         {/* Site institucional — com layout (Navbar + Footer) */}
         <Route path="/" element={<RootLayout />}>
           <Route index element={<Home />} />
+          <Route path="o-fixyou" element={<AboutFixYou />} />
+          <Route path="quem-somos" element={<AboutUs />} />
+          <Route path="modulos" element={<Modules />} />
+          <Route path="blog" element={<Blog />} />
+          <Route path="blog/:id" element={<BlogPost />} />
         </Route>
       </Routes>
     </BrowserRouter>

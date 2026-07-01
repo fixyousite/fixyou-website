@@ -355,19 +355,16 @@ components:
     padding: 24px
     elevation: "{elevation.sm}"
   feature-card:
-    backgroundColor: "{colors.surface-card}"
+    backgroundColor: transparent
     borderLeftColor: "{colors.primary}"
     borderLeftWidth: 4px
     titleColor: "{colors.accent}"
     titleTypography: "{typography.h4} (Playfair Display)"
     bodyTypography: "{typography.small} (DM Sans)"
-    rounded: "{rounded.sm} (nos cantos direitos)"
     padding: 16px 24px (pl: 28px)
   feature-card-hover:
-    backgroundColor: "{colors.surface-card}"
     borderLeftColor: "{colors.accent}"
     titleColor: "{colors.primary}"
-    elevation: "{elevation.md}"
   glass-card:
     backgroundColor: "rgba(18, 19, 21, 0.4) (cinza escuro translúcido)"
     backdropBlur: "8px"
@@ -708,7 +705,7 @@ Regra mnemônica: **token nomeado = espaço entre as coisas; largura das coisas 
 
 **value-card** — Card dos valores do Projeto ÉGIDE (Ética, Governança, Inovação, Desenvolvimento Humano, Eficiência e Excelência): branco, ícone em teal `{colors.primary}`, título e descrição de uma linha. Mais leve que o module-card porque é informativo, não acionável.
 
-**feature-card** — Card de destaque com **borda-esquerda dourada** de 3px (os "Diferenciais que definem o Padrão FixYou" e os blocos de Missão/Visão/Valores). Em hover ganha `{elevation.md}`.
+**feature-card** — Card de destaque com **borda-esquerda dourada** de 3px e fundo transparente (os "Diferenciais que definem o Padrão FixYou" e os blocos de Missão/Visão/Valores).
 
 **floating-badge** — O "selo" que flutua sobre imagens de hero, com eyebrow ✦ dourado e texto curto. Usa `{elevation.lg}` para descolar da foto. É um recurso de composição, não de conteúdo estrutural.
 

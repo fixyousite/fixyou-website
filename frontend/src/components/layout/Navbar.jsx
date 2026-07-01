@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { Button } from '../ui/button'
@@ -28,6 +28,10 @@ const navLinks = [
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const location = useLocation()
+
+  // Detecta se a rota atual faz parte do Blog
+  const isBlogPage = location.pathname.startsWith('/blog')
 
   // Monitora o scroll para aplicar as classes de shrink e background
   useEffect(() => {
@@ -42,11 +46,19 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  // Função para rolar suavemente até o rodapé de contato
+  const handleScrollToContact = () => {
+    const footerEl = document.getElementById('contato')
+    if (footerEl) {
+      footerEl.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
   return (
     <header
       className={cn(
         'fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b',
-        isScrolled || isMobileMenuOpen
+        isScrolled || isMobileMenuOpen || isBlogPage
           ? 'bg-surface-teal shadow-md h-20 border-white/5'
           : 'bg-transparent h-24 border-transparent'
       )}
@@ -103,7 +115,7 @@ export function Navbar() {
         <Button
           variant="secondary"
           className="hidden md:inline-flex"
-          onClick={() => console.log('Contato clicked')}
+          onClick={handleScrollToContact}
         >
           Contato
         </Button>
@@ -155,7 +167,7 @@ export function Navbar() {
               className="w-full mt-4"
               onClick={() => {
                 setIsMobileMenuOpen(false)
-                console.log('Contato mobile clicked')
+                handleScrollToContact()
               }}
             >
               Contato

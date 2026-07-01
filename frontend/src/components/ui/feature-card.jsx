@@ -24,7 +24,7 @@ export function FeatureCard({
   return (
     <div
       className={cn(
-        'w-full bg-surface-card pl-[28px] py-4 pr-6 flex flex-col justify-center border-l-4 border-solid rounded-r-sm transition-all duration-300 border-primary hover:border-accent hover:shadow-md group select-none',
+        'w-full bg-transparent pl-[28px] py-4 flex flex-col justify-center border-l-4 border-solid transition-all duration-300 border-primary hover:border-accent group select-none',
         className
       )}
       {...props}
