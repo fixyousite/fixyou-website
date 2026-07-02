@@ -1,4 +1,5 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '../ui/button'
@@ -43,6 +44,16 @@ const itemVariants = {
  * fundo sólido #184755, garantindo legibilidade total.
  */
 export function Hero() {
+  const navigate = useNavigate()
+
+  // Função para rolar suavemente até o rodapé de contato
+  const handleScrollToContact = () => {
+    const footerEl = document.getElementById('contato')
+    if (footerEl) {
+      footerEl.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
   return (
     <section className="relative w-full min-h-screen bg-surface-teal flex flex-col lg:block overflow-hidden">
 
@@ -122,14 +133,14 @@ export function Hero() {
                 variant="primary"
                 icon={ArrowRight}
                 className="w-full sm:w-auto h-12 text-base"
-                onClick={() => console.log('Fale com um especialista')}
+                onClick={handleScrollToContact}
               >
                 Fale com um Especialista
               </Button>
               <Button
                 variant="secondary"
                 className="w-full sm:w-auto h-12 text-base"
-                onClick={() => console.log('Veja demo')}
+                onClick={() => navigate('/o-fixyou#demo-interativa')}
               >
                 Veja Demo Interativa
               </Button>

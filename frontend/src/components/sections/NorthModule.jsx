@@ -50,7 +50,7 @@ const itemVariants = {
  */
 export function NorthModule({ onCompareClick }) {
   return (
-    <section className="relative w-full py-20 lg:py-[100px] bg-[#184755] overflow-visible lg:min-h-[600px] xl:min-h-[700px]">
+    <section id="north" className="relative w-full py-20 lg:py-[100px] bg-[#184755] overflow-visible lg:min-h-[600px] xl:min-h-[700px]">
       
       {/* Glow de Luz de Fundo atrás do celular */}
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[800px] h-[800px] bg-white opacity-[0.04] blur-[120px] rounded-full pointer-events-none z-0"></div>

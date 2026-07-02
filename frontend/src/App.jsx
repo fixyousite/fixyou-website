@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { ScrollToTop } from './components/layout/ScrollToTop.jsx'
 import { RootLayout } from './components/layout/RootLayout.jsx'
 import { Home } from './pages/Home.jsx'
 import { AboutFixYou } from './pages/AboutFixYou.jsx'
@@ -18,6 +19,7 @@ import { ComponentLibrary } from './pages/ComponentLibrary.jsx'
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         {/* Sandbox interno — sem o chrome do site */}
         <Route path="/library" element={<ComponentLibrary />} />

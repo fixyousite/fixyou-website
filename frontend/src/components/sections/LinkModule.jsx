@@ -64,7 +64,7 @@ const imageVariants = {
  */
 export function LinkModule({ onCompareClick }) {
   return (
-    <section className="w-full py-20 lg:py-[100px] bg-white overflow-hidden">
+    <section id="link" className="w-full py-20 lg:py-[100px] bg-white overflow-hidden">
       <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
         
         {/* Coluna da Esquerda (Mockup Imagem) */}

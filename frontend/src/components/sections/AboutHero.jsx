@@ -38,6 +38,22 @@ const itemVariants = {
  * Alinhado ao grid global (container mx-auto px-6) com cascata de animações.
  */
 export function AboutHero() {
+  // Função para rolar suavemente até o rodapé de contato
+  const handleScrollToContact = () => {
+    const footerEl = document.getElementById('contato')
+    if (footerEl) {
+      footerEl.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
+  // Função para rolar suavemente até a demonstração interativa logo abaixo
+  const handleScrollToDemo = () => {
+    const demoEl = document.getElementById('demo-interativa')
+    if (demoEl) {
+      demoEl.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
   return (
     <section className="relative w-full min-h-[90vh] lg:min-h-screen bg-[#184755] flex items-center justify-start overflow-hidden">
       {/* Imagem de Fundo Estática Tratada */}
@@ -92,14 +108,14 @@ export function AboutHero() {
               variant="primary"
               icon={ArrowRight}
               className="w-full sm:w-auto h-12 text-base"
-              onClick={() => console.log('Fale com um especialista')}
+              onClick={handleScrollToContact}
             >
               Fale com um Especialista
             </Button>
             <Button
               variant="secondary"
               className="w-full sm:w-auto h-12 text-base"
-              onClick={() => console.log('Veja demo')}
+              onClick={handleScrollToDemo}
             >
               Veja Demo Interativa
             </Button>

@@ -106,6 +106,13 @@ export function PastPresentFuture() {
     setActiveIdx(activeIdx === idx ? null : idx)
   }
 
+  const handleScrollToContact = () => {
+    const footerEl = document.getElementById('contato')
+    if (footerEl) {
+      footerEl.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
   return (
     <section className="w-full py-20 lg:py-24 bg-white">
       <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -122,7 +129,7 @@ export function PastPresentFuture() {
           <motion.div variants={itemVariants} className="mb-4">
             <EyebrowLabel>GESTÃO DO PASSADO, PRESENTE E FUTURO</EyebrowLabel>
           </motion.div>
-
+ 
           {/* Título Principal */}
           <motion.h2
             variants={itemVariants}
@@ -130,7 +137,7 @@ export function PastPresentFuture() {
           >
             Gestão do Passado, Presente e Futuro
           </motion.h2>
-
+ 
           {/* Parágrafo de Descrição */}
           <motion.p
             variants={itemVariants}
@@ -139,13 +146,13 @@ export function PastPresentFuture() {
             Na aba Home do software, você acessa os principais cards e alertas para uma Operação
             Saudável.
           </motion.p>
-
+ 
           {/* Divisor dourado */}
           <motion.div
             variants={itemVariants}
             className="w-[74px] h-[6px] bg-accent rounded-full my-6 shrink-0"
           />
-
+ 
           {/* Lista de Acordeões */}
           <motion.div
             variants={itemVariants}
@@ -163,14 +170,14 @@ export function PastPresentFuture() {
               </AccordionItem>
             ))}
           </motion.div>
-
+ 
           {/* Botão de Ação */}
           <motion.div variants={itemVariants} className="mt-8">
             <Button
               variant="primary"
               icon={ArrowRight}
               className="w-full sm:w-auto h-12 text-base"
-              onClick={() => console.log('Fale com um especialista')}
+              onClick={handleScrollToContact}
             >
               Fale com um Especialista
             </Button>

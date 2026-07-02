@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { Button } from './button'
 import { cn } from '../../utils/cn'
 
@@ -77,9 +78,9 @@ export function ModuleCard({
       )}
 
       {targetHref ? (
-        <a href={targetHref} className="w-full mt-auto block focus:outline-none">
+        <Link to={targetHref} className="w-full mt-auto block focus:outline-none">
           {renderButton()}
-        </a>
+        </Link>
       ) : (
         renderButton()
       )}

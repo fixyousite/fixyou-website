@@ -102,11 +102,18 @@ export function AboutGroup() {
 
           {/* Botão de Ação */}
           <motion.div variants={itemVariants} className="mt-8 w-full sm:w-auto">
-            <a href="#" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
-              <Button variant="primary" className="w-full sm:w-auto h-12 text-base">
-                Acessar Plataforma &rarr;
-              </Button>
-            </a>
+            <Button
+              variant="primary"
+              className="w-full sm:w-auto h-12 text-base"
+              onClick={() => {
+                const footerEl = document.getElementById('contato')
+                if (footerEl) {
+                  footerEl.scrollIntoView({ behavior: 'smooth' })
+                }
+              }}
+            >
+              Acessar Plataforma &rarr;
+            </Button>
           </motion.div>
         </motion.div>
 

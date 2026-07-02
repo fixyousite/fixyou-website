@@ -15,21 +15,24 @@ const MODULES_DATA = [
     title: 'FixYou CORE',
     subtitle: 'Governança aplicada na Gestão de Pessoas.',
     description: 'Módulo base que estrutura sua Instituição, conecta gestores e profissionais, e integra o Plano Operativo à Qualificação e Gestão da Presença.',
-    imageSrc: coreScreenshot
+    imageSrc: coreScreenshot,
+    href: '/modulos#core'
   },
   {
     id: 'north',
     title: 'FixYou NORTH',
     subtitle: 'Norte Financeiro.',
     description: 'Gestão de pagamentos para diferentes contratos: CLT, PJ, Societários e Outros. Grande Diferencial: O FixYou permite a sua empresa gerir sua própria operação de antecipação de pagamentos ou delegar a terceiros.',
-    imageSrc: northScreenshot
+    imageSrc: northScreenshot,
+    href: '/modulos#north'
   },
   {
     id: 'link',
     title: 'FixYou LINK',
     subtitle: 'A conexão da Valorização Humana à Excelência.',
     description: 'Visualização da Operação em tempo real. Algoritmos Inteligentes. Conformidade com a NR-1 para ambientes mais seguros, eficientes e saudáveis.',
-    imageSrc: linkScreenshot
+    imageSrc: linkScreenshot,
+    href: '/modulos#link'
   }
 ]
 
@@ -87,7 +90,7 @@ export function Modules() {
             Uma infraestrutura técnica desenhada para escalar operações complexas.
           </p>
         </motion.div>
-
+ 
         {/* Grid de Módulos */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {MODULES_DATA.map((module) => (
@@ -101,6 +104,7 @@ export function Modules() {
                 subtitle={module.subtitle}
                 description={module.description}
                 imageSrc={module.imageSrc}
+                href={module.href}
                 className="w-full"
               />
             </motion.div>

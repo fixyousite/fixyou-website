@@ -80,7 +80,12 @@ export function ModulesHero() {
                 variant="primary"
                 icon={ArrowRight}
                 className="w-full sm:w-auto h-12 text-base"
-                onClick={() => console.log('Fale com um especialista')}
+                onClick={() => {
+                  const footerEl = document.getElementById('contato')
+                  if (footerEl) {
+                    footerEl.scrollIntoView({ behavior: 'smooth' })
+                  }
+                }}
               >
                 Fale com um Especialista
               </Button>

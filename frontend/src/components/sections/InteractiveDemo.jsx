@@ -32,7 +32,7 @@ const contentVariants = {
  */
 export function InteractiveDemo() {
   return (
-    <section className="w-full bg-white py-20 lg:py-24">
+    <section id="demo-interativa" className="w-full bg-white py-20 lg:py-24">
       <div className="container mx-auto px-6">
 
         {/* Cabeçalho */}
