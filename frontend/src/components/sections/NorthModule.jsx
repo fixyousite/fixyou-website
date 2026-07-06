@@ -1,11 +1,25 @@
-import React from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 import { EyebrowLabel } from '../ui/eyebrow-label'
 import { Button } from '../ui/button'
 import { ChecklistItem } from '../ui/checklist-item'
 import { ArrowRight } from 'lucide-react'
 
-import northMockup from '../../assets/north-mockup.png'
+// Importando as 4 fatias de tela contínuas do módulo North
+import telanorth01 from '../../assets/telanorth01.png'
+import telanorth02 from '../../assets/telanorth02.png'
+import telanorth03 from '../../assets/telanorth03.png'
+import telanorth04 from '../../assets/telanorth04.png'
+
+const NORTH_SCREENS = [
+  telanorth01,
+  telanorth02,
+  telanorth03,
+  telanorth04
+]
+
+// Duplicamos o array para criar o efeito de loop infinito sem quebras visuais
+const MARQUEE_SCREENS = [...NORTH_SCREENS, ...NORTH_SCREENS]
 
 // Lista de Features do Módulo North
 const NORTH_FEATURES = [
@@ -45,12 +59,73 @@ const itemVariants = {
  * Seção <NorthModule /> — FixYou NORTH
  * 
  * Grid com conteúdo à esquerda (com textos e lista claros sobre fundo escuro #184755),
- * e à direita o mockup de celular posicionado de forma absoluta na base/direita
- * no desktop (peeking phone) e em fluxo no mobile, replicando o AppDownload.
+ * e à direita o marquee infinito das interfaces do módulo North com drag-to-scroll e respiro de 16px.
  */
 export function NorthModule({ onCompareClick }) {
+  const containerRef = useRef(null)
+  const [isPaused, setIsPaused] = useState(false)
+  const [isDragging, setIsDragging] = useState(false)
+  const [startX, setStartX] = useState(0)
+  const [scrollLeftState, setScrollLeftState] = useState(0)
+
+  // Autoplay da linha do tempo (alterna a cada frame para evitar saltos ou piscadas)
+  useEffect(() => {
+    let animationFrameId
+    const container = containerRef.current
+    if (!container) return
+
+    const scrollSpeed = 0.8 // pixels por frame para rotação fluida idêntica à do AppDownload
+
+    const updateScroll = () => {
+      if (!isPaused && !isDragging) {
+        let newScrollLeft = container.scrollLeft + scrollSpeed
+        const halfWidth = container.scrollWidth / 2
+        if (halfWidth > 0) {
+          newScrollLeft = newScrollLeft % halfWidth
+          container.scrollLeft = newScrollLeft
+        }
+      }
+      animationFrameId = requestAnimationFrame(updateScroll)
+    }
+
+    animationFrameId = requestAnimationFrame(updateScroll)
+    return () => cancelAnimationFrame(animationFrameId)
+  }, [isPaused, isDragging])
+
+  // Handlers para o arrastar com o mouse (Drag-to-Scroll)
+  const handleMouseDown = (e) => {
+    setIsDragging(true)
+    setIsPaused(true)
+    setStartX(e.pageX - containerRef.current.offsetLeft)
+    setScrollLeftState(containerRef.current.scrollLeft)
+  }
+
+  const handleMouseUp = () => {
+    setIsDragging(false)
+    setIsPaused(false)
+  }
+
+  const handleMouseLeave = () => {
+    setIsDragging(false)
+    setIsPaused(false)
+  }
+
+  const handleMouseMove = (e) => {
+    if (!isDragging) return
+    e.preventDefault()
+    const x = e.pageX - containerRef.current.offsetLeft
+    const walk = (x - startX) * 1.5 // Ajuste de sensibilidade
+    let newScrollLeft = scrollLeftState - walk
+
+    const halfWidth = containerRef.current.scrollWidth / 2
+    if (halfWidth > 0) {
+      newScrollLeft = ((newScrollLeft % halfWidth) + halfWidth) % halfWidth
+      containerRef.current.scrollLeft = newScrollLeft
+    }
+  }
+
   return (
-    <section id="north" className="relative w-full py-20 lg:py-[100px] bg-[#184755] overflow-visible lg:min-h-[600px] xl:min-h-[700px]">
+    <section id="north" className="relative w-full py-20 lg:py-[100px] bg-[#184755] overflow-hidden lg:min-h-[600px] xl:min-h-[700px]">
       
       {/* Glow de Luz de Fundo atrás do celular */}
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[800px] h-[800px] bg-white opacity-[0.04] blur-[120px] rounded-full pointer-events-none z-0"></div>
@@ -119,21 +194,43 @@ export function NorthModule({ onCompareClick }) {
           </motion.div>
         </motion.div>
 
-        {/* Coluna da Direita (Mockup Mobile Peeking) */}
-        <motion.div
-          aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="pointer-events-none relative z-10 mx-auto mt-12 w-[80%] max-w-[320px] select-none lg:absolute lg:bottom-0 lg:right-0 lg:top-auto lg:mt-0 lg:w-[416px] lg:max-w-none lg:-translate-x-12 xl:w-[512px] xl:-translate-x-40 lg:-mt-[100px] xl:-mt-[140px]"
+        {/* Coluna da Direita (Marquee infinito das interfaces com respiro, maior escala e drag-to-scroll) */}
+        <div 
+          ref={containerRef}
+          className="relative w-full h-[500px] md:h-[600px] lg:h-[700px] flex items-center overflow-x-auto overflow-y-hidden select-none cursor-grab active:cursor-grabbing [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] z-20 no-scrollbar"
+          style={{
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none',
+          }}
+          onMouseDown={handleMouseDown}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseLeave}
+          onMouseMove={handleMouseMove}
+          onMouseEnter={() => setIsPaused(true)}
         >
-          <img
-            src={northMockup}
-            alt="FixYou NORTH Interface"
-            className="h-auto w-full object-contain"
-          />
-        </motion.div>
+          {/* Style tag para esconder Webkit scrollbars no container */}
+          <style dangerouslySetInnerHTML={{
+            __html: `
+            .no-scrollbar::-webkit-scrollbar {
+              display: none;
+            }
+          `}} />
+
+          <div 
+            className="flex w-max items-center"
+            style={{ display: 'flex', flexFlow: 'row nowrap' }}
+          >
+            {MARQUEE_SCREENS.map((imgSrc, index) => (
+              <div key={index} className="pr-4 shrink-0 flex-none">
+                <img
+                  src={imgSrc}
+                  alt={`North Screen Slice ${index + 1}`}
+                  className="h-[450px] md:h-[550px] lg:h-[650px] w-auto object-cover pointer-events-none select-none"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
 
       </div>
     </section>

@@ -1,11 +1,13 @@
-import React, { useState } from 'react'
-import { motion } from 'motion/react'
+import React, { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
 import { EyebrowLabel } from '../ui/eyebrow-label'
 import { AccordionItem } from '../ui/accordion'
 import { Button } from '../ui/button'
 
-import gestaoAbout from '../../assets/gestao-about.png'
+import passadoImg from '../../assets/passado.png'
+import presenteImg from '../../assets/presente.png'
+import futuroImg from '../../assets/futuro.png'
 
 // Componentes funcionais de SVG para os ícones
 const IconPassado = () => (
@@ -41,16 +43,19 @@ const TIME_STEPS = [
     title: 'Passado',
     icon: <IconPassado />,
     content: 'Pendências na Gestão da Presença · Qualificações para aprovação.',
+    image: passadoImg,
   },
   {
     title: 'Presente',
     icon: <IconPresente />,
     content: 'Mapa de Situação · Aniversariantes do dia · Antecipação Financeira.',
+    image: presenteImg,
   },
   {
     title: 'Futuro',
     icon: <IconFuturo />,
     content: 'Posições em aberto nas próximas 48h · Profissionais com mais de 44h semanais.',
+    image: futuroImg,
   },
 ]
 
@@ -98,13 +103,22 @@ const imageVariants = {
  * Exibe o painel de visualização temporal do software.
  * Grid 50/50 Invertido: Textos e acordeões à esquerda, imagem à direita.
  * py-20 lg:py-24 com equilíbrio de proporções de imagem.
+ * Possui autoplay de 5 segundos pausável no hover.
  */
 export function PastPresentFuture() {
-  const [activeIdx, setActiveIdx] = useState(0)
+  const [activeTab, setActiveTab] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
 
-  const handleToggle = (idx) => {
-    setActiveIdx(activeIdx === idx ? null : idx)
-  }
+  // Autoplay da linha do tempo (alterna a cada 5 segundos)
+  useEffect(() => {
+    if (isPaused) return
+
+    const interval = setInterval(() => {
+      setActiveTab((prev) => (prev + 1) % TIME_STEPS.length)
+    }, 5000)
+
+    return () => clearInterval(interval)
+  }, [isPaused])
 
   const handleScrollToContact = () => {
     const footerEl = document.getElementById('contato')
@@ -114,7 +128,11 @@ export function PastPresentFuture() {
   }
 
   return (
-    <section className="w-full py-20 lg:py-24 bg-white">
+    <section 
+      className="w-full py-20 lg:py-24 bg-white"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
         
         {/* Coluna da Esquerda (Conteúdo e Accordions) */}
@@ -163,8 +181,8 @@ export function PastPresentFuture() {
                 key={idx}
                 title={step.title}
                 icon={step.icon}
-                isOpen={activeIdx === idx}
-                onClick={() => handleToggle(idx)}
+                isOpen={activeTab === idx}
+                onClick={() => setActiveTab(idx)}
               >
                 {step.content}
               </AccordionItem>
@@ -184,7 +202,7 @@ export function PastPresentFuture() {
           </motion.div>
         </motion.div>
 
-        {/* Coluna da Direita (Imagem 50/50 com centramento vertical) */}
+        {/* Coluna da Direita (Imagem 50/50 com centramento vertical e AnimatePresence) */}
         <motion.div
           variants={imageVariants}
           initial="hidden"
@@ -192,11 +210,18 @@ export function PastPresentFuture() {
           viewport={{ once: true, amount: 0.3 }}
           className="w-full h-full flex items-center justify-center lg:sticky lg:top-28 order-1 lg:order-2"
         >
-          <img
-            src={gestaoAbout}
-            alt="Painel de Gestão FixYou"
-            className="w-full h-auto max-h-[800px] object-contain rounded-2xl shadow-xl"
-          />
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={activeTab}
+              src={TIME_STEPS[activeTab].image}
+              alt="Painel de Gestão FixYou"
+              className="w-full h-auto max-h-[800px] object-contain rounded-2xl shadow-xl select-none pointer-events-none"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+            />
+          </AnimatePresence>
         </motion.div>
 
       </div>

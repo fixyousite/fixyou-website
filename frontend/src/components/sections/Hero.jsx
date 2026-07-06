@@ -55,7 +55,7 @@ export function Hero() {
   }
 
   return (
-    <section className="relative w-full min-h-screen bg-surface-teal flex flex-col lg:block overflow-hidden">
+    <section className="relative w-full min-h-screen lg:min-h-[800px] bg-surface-teal flex flex-col lg:block overflow-hidden">
 
       {/* ===== VÍDEO DE FUNDO ===== */}
       {/* Mobile: bloco em fluxo com h-[50vh]. Desktop: absolute fullscreen. */}
@@ -91,7 +91,7 @@ export function Hero() {
 
       {/* ===== CONTEÚDO (TEXTOS + BOTÕES) ===== */}
       {/* Mobile: em fluxo, flex-1 empurra até o fim. Desktop: absolute sobre o vídeo. */}
-      <div className="relative z-20 flex-1 flex flex-col justify-start px-6 pt-8 pb-16 lg:absolute lg:inset-0 lg:flex lg:items-start lg:justify-center lg:pt-28 lg:pb-16">
+      <div className="relative z-20 flex-1 flex flex-col justify-start px-6 pt-8 pb-16 lg:absolute lg:inset-0 lg:flex lg:items-start lg:justify-center lg:pt-28 lg:pb-40 xl:pb-48">
         <div className="container mx-auto w-full">
           <motion.div
             variants={containerVariants}

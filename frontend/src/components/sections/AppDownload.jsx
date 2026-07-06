@@ -1,10 +1,29 @@
-import React from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 import { AppStoreBadge } from '../ui/app-store-badge'
 import { EyebrowLabel } from '../ui/eyebrow-label'
 
-// Imagem única (mockup do iPhone já renderizado com a tela do app)
-import mockupFinal from '../../assets/mockup-iphone-final.png'
+// Importando as 7 fatias da tela contínua
+import tela01 from '../../assets/tela01.png'
+import tela02 from '../../assets/tela02.png'
+import tela03 from '../../assets/tela03.png'
+import tela04 from '../../assets/tela04.png'
+import tela05 from '../../assets/tela05.png'
+import tela06 from '../../assets/tela06.png'
+import tela07 from '../../assets/tela07.png'
+
+const APP_SCREENS = [
+  tela01,
+  tela02,
+  tela03,
+  tela04,
+  tela05,
+  tela06,
+  tela07
+]
+
+// Duplicamos o array para criar o efeito de loop infinito sem quebras visuais
+const MARQUEE_SCREENS = [...APP_SCREENS, ...APP_SCREENS]
 
 // Animação do bloco de textos vindo da esquerda
 const textVariants = {
@@ -19,31 +38,86 @@ const textVariants = {
 /**
  * Seção de Download do App (AppDownload)
  *
- * Estratégia "mockup que vaza pelo topo": a <section> NÃO usa overflow-hidden
- * (senão o vazamento seria cortado). No desktop o celular é `absolute`, colado à
- * direita e à base (bottom-0); por ser mais alto que a seção, o topo sobe acima
- * da borda superior e fica visível (z-30) — o efeito de "peeking phone". Ancorar
- * por bottom-0 (em vez de top negativo) mantém a base alinhada ao fim da seção,
- * evitando que o celular invada a seção seguinte.
- *
- * No mobile o celular fica em FLUXO, centralizado abaixo do texto (um celular
- * absoluto de 400px cobriria o texto num viewport de ~390px).
+ * Exibe à esquerda os badges de download e textos informativos, e à direita
+ * uma galeria infinita (marquee) contendo mockups fatiados e colados com 16px de respiro.
+ * Oferece rotação rápida por requestAnimationFrame, pausa no hover e drag-to-scroll.
  */
 export function AppDownload() {
+  const containerRef = useRef(null)
+  const [isPaused, setIsPaused] = useState(false)
+  const [isDragging, setIsDragging] = useState(false)
+  const [startX, setStartX] = useState(0)
+  const [scrollLeftState, setScrollLeftState] = useState(0)
+
+  // Autoplay da linha do tempo (alterna a cada frame para evitar saltos ou piscadas)
+  useEffect(() => {
+    let animationFrameId
+    const container = containerRef.current
+    if (!container) return
+
+    const scrollSpeed = 0.8 // pixels por frame para rotação rápida e fluida
+
+    const updateScroll = () => {
+      if (!isPaused && !isDragging) {
+        let newScrollLeft = container.scrollLeft + scrollSpeed
+        const halfWidth = container.scrollWidth / 2
+        if (halfWidth > 0) {
+          newScrollLeft = newScrollLeft % halfWidth
+          container.scrollLeft = newScrollLeft
+        }
+      }
+      animationFrameId = requestAnimationFrame(updateScroll)
+    }
+
+    animationFrameId = requestAnimationFrame(updateScroll)
+    return () => cancelAnimationFrame(animationFrameId)
+  }, [isPaused, isDragging])
+
+  // Handlers para o arrastar com o mouse (Drag-to-Scroll)
+  const handleMouseDown = (e) => {
+    setIsDragging(true)
+    setIsPaused(true)
+    setStartX(e.pageX - containerRef.current.offsetLeft)
+    setScrollLeftState(containerRef.current.scrollLeft)
+  }
+
+  const handleMouseUp = () => {
+    setIsDragging(false)
+    setIsPaused(false)
+  }
+
+  const handleMouseLeave = () => {
+    setIsDragging(false)
+    setIsPaused(false)
+  }
+
+  const handleMouseMove = (e) => {
+    if (!isDragging) return
+    e.preventDefault()
+    const x = e.pageX - containerRef.current.offsetLeft
+    const walk = (x - startX) * 1.5 // Ajuste de sensibilidade
+    let newScrollLeft = scrollLeftState - walk
+
+    const halfWidth = containerRef.current.scrollWidth / 2
+    if (halfWidth > 0) {
+      newScrollLeft = ((newScrollLeft % halfWidth) + halfWidth) % halfWidth
+      containerRef.current.scrollLeft = newScrollLeft
+    }
+  }
+
   return (
     <section
-      className="relative w-full min-h-[600px] pt-16 text-white lg:min-h-[660px] lg:pt-0 xl:min-h-[780px]"
+      className="relative w-full min-h-[600px] text-white lg:min-h-[660px] xl:min-h-[780px] overflow-hidden"
       style={{
         background:
           'radial-gradient(57.93% 57.93% at 50% -9.8%, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0.00) 100%), #184755',
       }}
     >
-      {/* TEXTO — único conteúdo do container; o celular é absoluto e não interfere
-          no espaçamento. max-w-[540px] garante que o texto nunca corra por baixo
-          do mockup à direita. */}
-      <div className="container mx-auto px-6 lg:flex lg:min-h-[660px] xl:min-h-[780px]">
-        <div className="w-full max-w-7xl">
-          <div className="relative z-20 flex max-w-[540px] flex-col items-start lg:h-full lg:justify-center">
+      <div className="container mx-auto px-6 py-16 lg:py-0 flex flex-col lg:flex-row gap-12 lg:gap-8 items-center lg:min-h-[660px] xl:min-h-[780px] w-full">
+
+        {/* Coluna da Esquerda (Textos e Badges de download) */}
+        <div className="w-full lg:w-1/2 flex flex-col items-start justify-center">
+          <div className="relative z-20 flex max-w-[540px] flex-col items-start">
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -91,9 +165,7 @@ export function AppDownload() {
               variants={textVariants}
               className="mt-8"
             >
-              {/* Wrapper estático: o `scale` mora aqui (não na motion.div), pois o
-                  motion controla `transform` inline e sobrescreveria o scale do
-                  Tailwind. origin-left ancora o crescimento à margem esquerda. */}
+              {/* Badges do App Store e Google Play */}
               <div className="flex origin-left scale-110 flex-wrap gap-4 sm:scale-125">
                 <AppStoreBadge store="apple" href="#" />
                 <AppStoreBadge store="google" href="#" />
@@ -101,29 +173,46 @@ export function AppDownload() {
             </motion.div>
           </div>
         </div>
-      </div>
 
-      {/* MOCKUP — colado à direita. Desktop: absolute, ancorado à base
-          (bottom-0); a imagem (mais alta que a seção) vaza pelo topo e fica
-          visível acima da borda (sem overflow-hidden, z-30). Mobile: em fluxo,
-          centralizado abaixo (w-[80%] max-w-[320px]).
-          As classes Tailwind translate-* usam a propriedade CSS `translate`, que
-          é independente do `transform` (scale) animado pela motion — logo não há
-          conflito entre o deslocamento e a animação de entrada. */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0.96 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className="pointer-events-none relative z-30 mx-auto mt-12 w-[80%] max-w-[320px] select-none lg:absolute lg:bottom-0 lg:right-0 lg:top-auto lg:mt-0 lg:w-[416px] lg:max-w-none lg:-translate-x-12 xl:w-[512px] xl:-translate-x-40"
-      >
-        <img
-          src={mockupFinal}
-          alt="FixYou App Interface"
-          className="h-auto w-full object-contain"
-        />
-      </motion.div>
+        {/* Coluna da Direita (Marquee infinito das interfaces com respiro, maior escala e drag-to-scroll) */}
+        <div
+          ref={containerRef}
+          className="relative w-full lg:w-1/2 h-[500px] md:h-[600px] lg:h-[700px] flex items-center overflow-x-auto overflow-y-hidden select-none cursor-grab active:cursor-grabbing [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] z-20 no-scrollbar"
+          style={{
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none',
+          }}
+          onMouseDown={handleMouseDown}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseLeave}
+          onMouseMove={handleMouseMove}
+          onMouseEnter={() => setIsPaused(true)}
+        >
+          {/* Style tag para esconder Webkit scrollbars no container */}
+          <style dangerouslySetInnerHTML={{
+            __html: `
+            .no-scrollbar::-webkit-scrollbar {
+              display: none;
+            }
+          `}} />
+
+          <div
+            className="flex w-max items-center"
+            style={{ display: 'flex', flexFlow: 'row nowrap' }}
+          >
+            {MARQUEE_SCREENS.map((imgSrc, index) => (
+              <div key={index} className="pr-4 shrink-0 flex-none">
+                <img
+                  src={imgSrc}
+                  alt={`App Screen Slice ${index + 1}`}
+                  className="h-[450px] md:h-[550px] lg:h-[650px] w-auto object-cover pointer-events-none select-none"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
     </section>
   )
 }

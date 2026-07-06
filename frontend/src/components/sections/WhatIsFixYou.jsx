@@ -85,7 +85,7 @@ export function WhatIsFixYou() {
           <img
             src={oqueeImage}
             alt="Destaque FixYou - Plataforma Operativa"
-            className="w-full max-w-[500px] aspect-square object-contain"
+            className="w-full h-auto object-contain"
           />
         </motion.div>
 

@@ -58,9 +58,13 @@ export function InteractiveDemo() {
         >
           {/* Container DESKTOP (Embed do Software) */}
           <div className="hidden lg:flex w-full max-w-6xl mx-auto h-[600px] bg-gray-50 border border-gray-200 rounded-2xl items-center justify-center shadow-inner relative overflow-hidden">
-            <p className="text-gray-400 font-mono text-sm">
-              [ÁREA RESERVADA PARA O CÓDIGO EMBED DA DEMO]
-            </p>
+            <iframe 
+              src="https://capture.navattic.com/cmq71icdd000c04le9a6r2psd" 
+              aria-label="Interactive demo" 
+              style={{ border: 'none', width: '100%', height: '100%' }} 
+              data-navattic-demo-id="cmq71icdd000c04le9a6r2psd" 
+              allow="fullscreen"
+            ></iframe>
           </div>
 
           {/* Container MOBILE (Aviso amigável de UX) */}

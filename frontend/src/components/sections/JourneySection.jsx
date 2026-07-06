@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { EyebrowLabel } from '../ui/eyebrow-label'
 import { AccordionItem } from '../ui/accordion'
 
-import comoFuncionaAbout from '../../assets/comofunciona-about.png'
+import comoFuncionaFixyou from '../../assets/como-funciona-fixyou.png'
 
 // Componentes funcionais de SVG para os ícones da Jornada
 const IconInstituicao = () => (
@@ -167,30 +167,30 @@ export function JourneySection() {
 
   return (
     <section className="w-full pt-0 pb-20 lg:pb-24 bg-white">
-      <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <div className="container mx-auto px-6 flex flex-col lg:flex-row gap-12 lg:gap-20 items-start w-full">
         
-        {/* Coluna da Esquerda (Imagem 50/50 com centramento vertical) */}
+        {/* Coluna da Esquerda (Imagem do menu lateral - sem esticar) */}
         <motion.div
           variants={imageVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
-          className="w-full h-full flex items-center justify-center lg:sticky lg:top-28"
+          className="shrink-0 flex-none flex items-center justify-center lg:sticky lg:top-28"
         >
           <img
-            src={comoFuncionaAbout}
+            src={comoFuncionaFixyou}
             alt="Menu do Gestor FixYou"
-            className="w-full h-auto max-h-[800px] object-contain rounded-2xl shadow-xl"
+            className="w-auto h-auto max-w-full rounded-2xl object-contain shadow-lg"
           />
         </motion.div>
 
-        {/* Coluna da Direita (Conteúdo e Accordions) */}
+        {/* Coluna da Direita (Conteúdo e Accordions - expandindo horizontalmente) */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="flex flex-col items-start w-full text-left"
+          className="flex flex-col items-start flex-1 w-full text-left"
         >
           {/* Eyebrow */}
           <motion.div variants={itemVariants} className="mb-4">
