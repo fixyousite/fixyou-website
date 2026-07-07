@@ -93,6 +93,59 @@ function GoogleBadgeSvg() {
   )
 }
 
+// Web App Badge SVG Interno (versão web para o Gestor)
+function WebBadgeSvg() {
+  return (
+    <svg
+      viewBox="0 0 135 40"
+      className="h-10 w-auto select-none shrink-0"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {/* Fundo Preto com Borda Fina */}
+      <rect width="135" height="40" rx="6" fill="#000000" stroke="rgba(255, 255, 255, 0.15)" strokeWidth="0.8" />
+
+      {/* Ícone de Globo Vetorial */}
+      <g
+        transform="translate(11, 8)"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      >
+        <circle cx="12" cy="12" r="9.5" />
+        <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+        <line x1="2.5" y1="12" x2="21.5" y2="12" />
+        <line x1="4.2" y1="6.5" x2="19.8" y2="6.5" />
+        <line x1="4.2" y1="17.5" x2="19.8" y2="17.5" />
+      </g>
+
+      {/* Textos */}
+      <text
+        x="44"
+        y="14"
+        fill="#FFFFFF"
+        fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif"
+        fontSize="7"
+        fontWeight="700"
+        letterSpacing="0.8px"
+      >
+        ACESSE A
+      </text>
+      <text
+        x="44"
+        y="29"
+        fill="#FFFFFF"
+        fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif"
+        fontSize="13.5"
+        fontWeight="600"
+        letterSpacing="-0.2px"
+      >
+        Versão Web
+      </text>
+    </svg>
+  )
+}
+
 /**
  * Componente <AppStoreBadge />
  * 
@@ -100,7 +153,7 @@ function GoogleBadgeSvg() {
  * Suporta as lojas da Apple (App Store) e do Google (Google Play Store).
  * 
  * Propriedades:
- * - store: Loja do aplicativo ("apple" | "google", padrão "apple")
+ * - store: Destino do badge ("apple" | "google" | "web", padrão "apple")
  * - href: Endereço de destino do download (padrão "#")
  * - className: Classes adicionais para customização
  */
@@ -116,7 +169,13 @@ export function AppStoreBadge({ store = 'apple', href = '#', className, ...props
       )}
       {...props}
     >
-      {store === 'google' ? <GoogleBadgeSvg /> : <AppleBadgeSvg />}
+      {store === 'google' ? (
+        <GoogleBadgeSvg />
+      ) : store === 'web' ? (
+        <WebBadgeSvg />
+      ) : (
+        <AppleBadgeSvg />
+      )}
     </a>
   )
 }

@@ -163,12 +163,33 @@ export function AppDownload() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
               variants={textVariants}
-              className="mt-8"
+              className="mt-8 flex flex-col gap-7"
             >
-              {/* Badges do App Store e Google Play */}
-              <div className="flex origin-left scale-110 flex-wrap gap-4 sm:scale-125">
-                <AppStoreBadge store="apple" href="#" />
-                <AppStoreBadge store="google" href="#" />
+              {/* App (Profissional) — Apple Store + Google Play */}
+              <div>
+                <span className="mb-3 block text-xs font-semibold uppercase tracking-wider text-white/50">
+                  App para o profissional
+                </span>
+                <div className="flex origin-left scale-110 flex-wrap gap-4 sm:scale-125">
+                  <AppStoreBadge
+                    store="apple"
+                    href="https://apps.apple.com/br/app/fixyou/id6749551180"
+                  />
+                  <AppStoreBadge
+                    store="google"
+                    href="https://play.google.com/store/apps/details?id=com.fcamara.fixyou&hl=pt_BR"
+                  />
+                </div>
+              </div>
+
+              {/* Versão Web (Gestor) — acesso pelo navegador */}
+              <div>
+                <span className="mb-3 block text-xs font-semibold uppercase tracking-wider text-white/50">
+                  Versão web para o gestor
+                </span>
+                <div className="flex origin-left scale-110 flex-wrap gap-4 sm:scale-125">
+                  <AppStoreBadge store="web" href="https://fixyou.tech/" />
+                </div>
               </div>
             </motion.div>
           </div>
