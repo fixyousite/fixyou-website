@@ -6,7 +6,7 @@ import { Button } from '../ui/button'
 import { Divider } from '../ui/divider'
 
 // Importação dos assets de vídeo e imagem de fallback
-import heroVideoDesktop from '../../assets/banner-video-hero.webm'
+import heroVideoDesktop from '../../assets/banner-video-herov2.webm'
 import heroVideoMobile from '../../assets/herosection-home-mobile-vd.mp4'
 import fallbackHero from '../../assets/fallback-hero.webp'
 
@@ -80,7 +80,7 @@ export function Hero() {
           muted
           playsInline
           poster={fallbackHero}
-          className="absolute inset-0 w-full h-full object-cover object-[center_15%] md:object-[center_20%] lg:object-[center_25%] z-0 select-none pointer-events-none hidden lg:block"
+          className="absolute inset-0 w-full h-full object-cover object-center z-0 select-none pointer-events-none hidden lg:block"
         >
           <source src={heroVideoDesktop} type="video/webm" />
         </video>
