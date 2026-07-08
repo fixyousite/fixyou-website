@@ -7,7 +7,10 @@ import { AboutUs } from './pages/AboutUs.jsx'
 import { Modules } from './pages/Modules.jsx'
 import Blog from './pages/Blog.jsx'
 import BlogPost from './pages/BlogPost.jsx'
+import { PoliticaPrivacidade } from './pages/PoliticaPrivacidade.jsx'
+import { TermosUso } from './pages/TermosUso.jsx'
 import { ComponentLibrary } from './pages/ComponentLibrary.jsx'
+import { CookieBanner } from './components/ui/cookie-banner.jsx'
 
 /**
  * App — roteamento raiz (Fase 3).
@@ -31,9 +34,12 @@ function App() {
           <Route path="quem-somos" element={<AboutUs />} />
           <Route path="modulos" element={<Modules />} />
           <Route path="blog" element={<Blog />} />
-          <Route path="blog/:id" element={<BlogPost />} />
+          <Route path="blog/:slug" element={<BlogPost />} />
+          <Route path="politica-de-privacidade" element={<PoliticaPrivacidade />} />
+          <Route path="termos-de-uso" element={<TermosUso />} />
         </Route>
       </Routes>
+      <CookieBanner />
     </BrowserRouter>
   )
 }

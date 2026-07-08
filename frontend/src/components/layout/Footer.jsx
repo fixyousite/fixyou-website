@@ -93,13 +93,13 @@ export function Footer() {
           {/* Centro: Links Legais */}
           <div className="flex flex-wrap justify-center gap-6 text-sm text-white/70 font-sans">
             <Link
-              to="/privacidade"
+              to="/politica-de-privacidade"
               className="hover:text-accent transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:rounded px-1"
             >
               Política de Privacidade e Cookies
             </Link>
             <Link
-              to="/termos"
+              to="/termos-de-uso"
               className="hover:text-accent transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:rounded px-1"
             >
               Termos e Condições

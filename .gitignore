@@ -49,3 +49,10 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Sanity Studio
+# (dist/, node_modules/, *.local, *.log e .DS_Store já cobertos acima)
+.sanity/
+coverage/
+*.tsbuildinfo
+*.pem
