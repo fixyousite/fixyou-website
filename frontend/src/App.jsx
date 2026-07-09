@@ -10,12 +10,14 @@ import BlogPost from './pages/BlogPost.jsx'
 import { PoliticaPrivacidade } from './pages/PoliticaPrivacidade.jsx'
 import { TermosUso } from './pages/TermosUso.jsx'
 import { ComponentLibrary } from './pages/ComponentLibrary.jsx'
+import { LandingPage } from './pages/LandingPage.jsx'
 import { CookieBanner } from './components/ui/cookie-banner.jsx'
 
 /**
  * App — roteamento raiz (Fase 3).
- * - `/library` → ComponentLibrary direto (sandbox interno, sem navbar/footer).
- * - `/`        → RootLayout (Navbar + Footer); rota `index` renderiza a Home.
+ * - `/library`      → ComponentLibrary direto (sandbox interno, sem navbar/footer).
+ * - `/landing-page` → LandingPage direto (sem navbar, com footer de conversão).
+ * - `/`             → RootLayout (Navbar + Footer); rota `index` renderiza a Home.
  *
  * O BrowserRouter vive aqui (não no main.jsx) para centralizar o roteamento.
  */
@@ -26,6 +28,7 @@ function App() {
       <Routes>
         {/* Sandbox interno — sem o chrome do site */}
         <Route path="/library" element={<ComponentLibrary />} />
+        <Route path="/landing-page" element={<LandingPage />} />
 
         {/* Site institucional — com layout (Navbar + Footer) */}
         <Route path="/" element={<RootLayout />}>
