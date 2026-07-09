@@ -34,7 +34,13 @@ Site institucional Jamstack do **FixYou**, o software de gestão de pessoas e op
 
 FixYou é o produto de gestão de pessoas e operações humanas do M33 Group. O site institucional apresenta a plataforma e seus três módulos — **CORE**, **NORTH** e **LINK** — com uma identidade de _autoridade editorial_: superfície em petróleo profundo (`#024959`) alternando seção a seção com branco, títulos em Playfair Display serifada e o ouro (`#d8a020`) como única cor de ação. **Light mode apenas.**
 
-Arquitetura **Jamstack**: front-end estático (React + Vite) que, a partir da Fase 6, consome conteúdo de um **CMS headless (Sanity)**.
+Arquitetura **Jamstack, agora totalmente Headless**: o front-end (React + Vite) consome conteúdo de um **CMS headless (Sanity)** já **integrado e em produção**. O **Blog** (listagem + página de artigo) é servido dinamicamente pelo Sanity via GROQ, com o corpo dos artigos em **Portable Text**.
+
+Destaques de arquitetura:
+
+- **Landing Page de conversão** em rota isolada [`/landing-page`](frontend/src/pages/LandingPage.jsx) — **sem o Header institucional**, com hero de vídeo, animações (**Framer Motion** via `motion/react`) e um footer focado em conversão.
+- **Formulário do HubSpot** embutido no **Footer** (`#contato`), usado como canal principal de captação — os CTAs "Fale com um Especialista" / "Quero conhecer o FixYou" rolam suavemente até ele.
+- **Banner de consentimento de cookies (LGPD)** global e páginas legais (**Política de Privacidade** e **Termos de Uso**) alimentadas por uma central de dados em `src/data/legal-texts.js`.
 
 ## Tecnologias
 
@@ -47,10 +53,14 @@ Stack **realmente instalada** neste repositório:
 | Estilo | [Tailwind CSS v4](https://tailwindcss.com) (config CSS-first via `@theme`) | ^4.3 |
 | Plugin Tailwind | `@tailwindcss/vite` | ^4.3 |
 | Roteamento | `react-router-dom` | ^7.18 |
+| Animações | `motion` (Framer Motion, importado via `motion/react`) | ^12.42 |
 | `<head>` / SEO | `react-helmet-async` | ^3.0 |
 | Ícones | `lucide-react` | ^1.21 |
 | Utilidades de classe | `clsx` + `tailwind-merge` (helper `cn`) | ^2.1 / ^3.6 |
-| CMS (Fase 6) | Sanity — pasta `studio/` reservada (ainda **vazia**) | — |
+| CMS headless | [Sanity Studio](https://www.sanity.io) (`studio/`) — integrado e em produção | ^6.4 |
+| Client do CMS | `@sanity/client` | ^7.23 |
+| Imagens do CMS | `@sanity/image-url` | ^2.1 |
+| Portable Text | `@portabletext/react` | ^6.2 |
 
 > Tailwind v4 é **CSS-first**: usa `@import "tailwindcss";` e o bloco `@theme` no CSS global. **Não há** `postcss.config.js` nem `autoprefixer` — o plugin `@tailwindcss/vite` resolve o prefixing.
 
@@ -58,34 +68,41 @@ Stack **realmente instalada** neste repositório:
 
 ```
 / (raiz)
-├── .gitignore                # ÚNICO do projeto inteiro
+├── .gitignore                # ÚNICO do projeto inteiro (regras do Sanity incluídas)
 ├── DESIGN.md                 # fonte da verdade do Design System
 ├── README.md                 # este arquivo
 ├── frontend/                 # aplicação React + Vite
 │   ├── public/
+│   ├── .env.example          # template das variáveis de ambiente (sem valores reais)
 │   ├── src/
-│   │   ├── assets/           # imagens, ícones, SVGs
+│   │   ├── assets/           # imagens, ícones, SVGs, vídeos
 │   │   ├── components/
-│   │   │   ├── layout/       # Header, Footer, wrappers
-│   │   │   ├── sections/     # blocos completos de conteúdo
-│   │   │   └── ui/           # primitivos: botões, inputs, cards
-│   │   ├── data/             # textos legais, mocks, arrays
-│   │   ├── lib/              # configs de terceiros (ex.: Sanity)
-│   │   ├── pages/            # views (HomePage.jsx)
+│   │   │   ├── layout/       # Navbar, Footer, RootLayout, ScrollToTop
+│   │   │   ├── sections/     # blocos completos (Hero, LPHero, AppDownload…)
+│   │   │   └── ui/           # primitivos: button, cookie-banner, legal, badges…
+│   │   ├── data/             # textos legais (legal-texts.js), arrays
+│   │   ├── lib/              # configs de terceiros → sanity.js (client + urlFor)
+│   │   ├── pages/            # views: Home, Blog, BlogPost, LandingPage, legais…
 │   │   ├── styles/           # index.css global + @theme (tokens do DS)
 │   │   ├── utils/            # cn.js (clsx + tailwind-merge)
-│   │   ├── App.jsx           # roteamento
-│   │   └── main.jsx          # entry (HelmetProvider + BrowserRouter)
+│   │   ├── App.jsx           # roteamento (BrowserRouter + rotas)
+│   │   └── main.jsx          # entry (HelmetProvider)
 │   ├── index.html
 │   ├── package.json
 │   ├── tailwind.config.js    # mínimo — tokens vivem no @theme do CSS
 │   └── vite.config.js        # plugins: react() + tailwindcss()
-└── studio/                   # Sanity CMS (Fase 6) — vazio por enquanto
+└── studio/                   # Sanity CMS — integrado e em produção
+    ├── sanity.config.js      # projectId, dataset, plugins do Studio
+    ├── sanity.cli.js         # config da CLI (usada no deploy)
+    └── schemaTypes/
+        ├── index.js          # registro dos schemas
+        ├── post.js           # artigo do blog (Portable Text, readTime, categorias…)
+        └── category.js       # categoria do blog
 ```
 
 ## Como Executar
 
-Os comandos rodam **dentro de `frontend/`**:
+O front-end roda **dentro de `frontend/`**:
 
 ```bash
 cd frontend
@@ -95,6 +112,40 @@ npm run build    # build de produção em frontend/dist/
 npm run preview  # serve localmente o build de produção
 ```
 
+O Sanity Studio roda **dentro de `studio/`**:
+
+```bash
+cd studio
+npm install      # instala as dependências do Studio
+npm run dev      # Studio local (http://localhost:3333)
+npx sanity deploy  # publica o Studio hospedado
+```
+
+## Variáveis de Ambiente (`.env`) ⚠️ Segurança
+
+O front-end lê a configuração do Sanity a partir de variáveis de ambiente do Vite (prefixo `VITE_`, expostas no client). Para rodar localmente, **copie** `frontend/.env.example` para `frontend/.env` e preencha os valores do seu projeto:
+
+```bash
+# frontend/.env  (copie de frontend/.env.example)
+VITE_SANITY_PROJECT_ID="seu_id_aqui"
+VITE_SANITY_DATASET="production"
+VITE_SANITY_API_VERSION="2024-01-01"
+```
+
+- **NUNCA** faça commit do `.env` real — ele já está no `.gitignore` (apenas `.env.example`, com placeholders, é versionado).
+- **NÃO** coloque IDs, hashes ou tokens reais neste README nem no `.env.example`; use somente placeholders como `"seu_id_aqui"`.
+- `projectId` e `dataset` do Sanity são públicos por natureza (vão no bundle do client), mas mantenha o `.env.example` só com placeholders por disciplina de segurança. Qualquer credencial **secreta** futura (ex.: token de escrita) jamais deve usar o prefixo `VITE_`.
+
+## Deploy e Hospedagem
+
+**Front-end — [Vercel](https://vercel.com):**
+- CI/CD automático: cada push para a branch **`main`** do GitHub dispara build e deploy.
+- As variáveis `VITE_SANITY_PROJECT_ID`, `VITE_SANITY_DATASET` e `VITE_SANITY_API_VERSION` precisam estar configuradas em **Vercel → Project → Settings → Environment Variables** (o `.env` local **não** vai para o deploy).
+
+**Back-end (CMS) — Sanity Studio:**
+- Publicado com `npx sanity deploy` (executado dentro de `studio/`).
+- ⚠️ **CORS:** para cada novo domínio que precise ler a API (localhost, previews da Vercel, produção), é obrigatório adicioná-lo em **[sanity.io/manage](https://www.sanity.io/manage) → API → CORS origins**. Sem isso, o navegador bloqueia o fetch e o conteúdo (Blog) não carrega.
+
 ---
 
-_Projeto do M33 Group · Fase 1 (arquitetura + Design System tokenizado) concluída._
+_Projeto do M33 Group · Fases de Arquitetura, Integração Headless CMS (Blog) e Landing Page de Conversão concluídas e em Produção._
